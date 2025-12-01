@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+        img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+        ul {
+            text-align: left;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ aws.service }}</h1>
+    <img src="{{ url_for('static', filename='aws.png') }}" alt="AWS Image">
+    <p>{{ aws.description }}</p>
+
+    <h3>Popular AWS Services</h3>
+    <ul>
+        {% for item in aws.popular_services %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
